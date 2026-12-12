@@ -1,6 +1,5 @@
 # C Programming
 
-[Visit GeeksForGeeks](https://www.geeksforgeeks.org/c/c-language-introduction/)
 
 1. C is a general-purpose programming language developed by `Dennis Ritchie` at Bell Labs in the early `1970s`.
 2. It provides `low-level memory access` and efficient execution, making it suitable for system and application programming.
