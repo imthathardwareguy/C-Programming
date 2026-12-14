@@ -2,11 +2,11 @@
 
 # Identifiers in C
 
-## 1. What are Identifiers in C?
+## What are Identifiers in C?
 
-In C programming, identifiers are the names used for variables, functions, structures, arrays, and other user-defined elements.
+In C programming, identifiers are names used for variables, functions, structures, arrays, and other user-defined elements.
 
-Identifiers are created so they can be referenced throughout a program.
+Identifiers are created so they can be referenced and used throughout a program.
 
 ### Example
 
@@ -22,7 +22,7 @@ Here, `var` and `func` are identifiers.
 
 ---
 
-## 2. Rules for Naming Identifiers in C
+## Rules for Naming Identifiers in C
 
 The following rules must be followed when creating identifiers in C:
 
@@ -33,7 +33,7 @@ The following rules must be followed when creating identifiers in C:
 
 ---
 
-## 3. Naming Conventions
+## Naming Conventions
 
 Naming conventions are not strict rules in C, but they help make code more readable and easier to understand.
 
@@ -54,7 +54,7 @@ Naming conventions are not strict rules in C, but they help make code more reada
 
 # Keywords in C
 
-## 1. What are Keywords in C?
+## What are Keywords in C?
 
 Keywords are reserved words that have predefined meanings recognized by the compiler and are part of the C language syntax.
 
@@ -62,7 +62,7 @@ They cannot be used as identifiers.
 
 ---
 
-## 2. Important Points
+## Important Points
 
 1. Keywords are reserved words and cannot be used as identifiers.
 2. C is case-sensitive, so `if` and `IF` are treated as different tokens.
@@ -72,7 +72,7 @@ They cannot be used as identifiers.
 
 ---
 
-## 3. Common C Keywords
+## Common C Keywords
 
 ### Data Type Keywords
 
@@ -155,6 +155,8 @@ Used for low-level programming and compiler-related operations.
 
 Variables are containers used to store data in a program. Each variable has a data type that determines the values it can store and the operations that can be performed on it.
 
+### Key Points
+
 - The value of a variable can be changed during program execution.
 - A variable can only be used within its scope (the area where it is accessible).
 - Local variables should be assigned a value before they are used.
@@ -177,6 +179,7 @@ int main(void) {
 
     // Updating a variable
     age += 1;
+
     printf("Updated Age: %d\n", age);
 
     return 0;
@@ -250,7 +253,7 @@ marks = 90;     // Assignment
 int score = 85; // Declaration + Initialization
 ```
 
-- `marks` is created first, then assigned a value later.
+- `marks` is created first and assigned a value later.
 - `score` is created and initialized at the same time.
 
 ---
@@ -279,7 +282,7 @@ employeeSalary
 
 Each variable uses some memory. The amount of memory used depends on its data type.
 
-The `sizeof` operator is used to determine the memory occupied by a variable in bytes.
+The `sizeof()` operator is used to determine the memory occupied by a variable in bytes.
 
 ### Example
 
@@ -305,4 +308,343 @@ The variable is 4 bytes
 
 1. `num` is an integer variable initialized with the value `20`.
 2. `sizeof(num)` returns the size of `num` in bytes.
-3. `%zu` is used to print the result because `sizeof` returns a value of type `size_t`.
+3. `%zu` is used because `sizeof()` returns a value of type `size_t`.
+
+---
+
+# Data Types in C
+
+Data types tell C what kind of data a variable will store.
+
+Every variable must have a data type.
+
+A data type determines:
+
+- The amount of memory allocated.
+- The range of values that can be stored.
+- The operations that can be performed on the variable.
+
+A data type tells the compiler how a variable should be stored and handled.
+
+---
+
+# Classification of Data Types in C
+
+Data types in C are broadly classified into three categories:
+
+1. Primitive Data Types
+2. Derived Data Types
+3. User-Defined Data Types
+
+---
+
+# Primitive Data Types
+
+Primitive data types are the basic built-in data types used to store simple values.
+
+## Integer (`int`)
+
+Stores whole numbers.
+
+### Example
+
+```c
+int age = 20;
+printf("%d", age);
+```
+
+### Key Points
+
+1. Stores whole numbers.
+2. Size: Usually 4 bytes.
+3. Format specifier: `%d`.
+
+---
+
+## Character (`char`)
+
+Stores a single character.
+
+### Example
+
+```c
+char grade = 'A';
+printf("%c", grade);
+```
+
+### Key Points
+
+1. Stores a single character.
+2. Size: Usually 1 byte.
+3. Format specifier: `%c`.
+
+---
+
+## Float (`float`)
+
+Stores decimal numbers.
+
+### Example
+
+```c
+float price = 12.45;
+printf("%f", price);
+```
+
+### Key Points
+
+1. Stores decimal values.
+2. Size: Usually 4 bytes.
+3. Format specifier: `%f`.
+
+---
+
+## Double (`double`)
+
+Stores decimal numbers with higher precision than `float`.
+
+### Example
+
+```c
+double value = 1.4521;
+printf("%lf", value);
+```
+
+### Key Points
+
+1. More precise than `float`.
+2. Size: Usually 8 bytes.
+3. Format specifier: `%lf`.
+
+---
+
+## Void (`void`)
+
+Represents the absence of a value.
+
+### Example
+
+```c
+void greet() {
+    printf("Hello");
+}
+```
+
+### Key Points
+
+1. Represents an empty type.
+2. Used for functions that return nothing.
+3. Used with generic pointers (`void *`).
+
+---
+
+# Derived Data Types
+
+Derived data types are created from primitive data types.
+
+## Arrays
+
+An array stores multiple values of the same data type.
+
+### Example
+
+```c
+int arr[5] = {10, 20, 30, 40, 50};
+
+printf("%d", arr[0]);
+```
+
+### Key Points
+
+1. Stores multiple values.
+2. Elements are stored in order.
+3. Indexing starts at `0`.
+
+---
+
+## Pointers
+
+A pointer stores the memory address of a variable.
+
+### Example
+
+```c
+int x = 10;
+int *ptr = &x;
+
+printf("%d", *ptr);
+```*
+### Key Points
+
+1. `&` gets the m*mory address of a variable.
+2. `*`*accesses the value stored at that *ddress.
+3. Used extensively in mem*ry management and advanced C progr*mming.
+
+---
+
+## Functions
+
+Functio*s perform specific tasks.
+
+### Exa*ple
+
+```c
+int add(int a, int b) {
+*   return a + b;
+}
+```
+
+### Output*
+```text
+30
+```
+
+When called as:
+
+*``c
+add(10, 20);
+```
+
+### Key Points
+
+1. Functions contain reusable code.
+2. They can accept parameters.
+3. They can return values.
+
+---
+
+# User-Defined Data Types
+
+User-defined data types allow programmers to create custom data structures.
+
+## Structure (`struct`)
+
+A structure groups different types of data together.
+
+### Example
+
+```c
+struct Student {
+    char name[20];
+    int age;
+};
+```
+
+### Key Points
+
+1. Can store different data types together.
+2. Useful for representing real-world objects.
+
+---
+
+## Union (`union`)
+
+A union allows multiple members to share the same memory.
+
+### Example
+
+```c
+union Data {
+    int i;
+    float f;
+};
+```
+
+### Key Points
+
+1. All members share the same memory location.
+2. Only one member should contain a meaningful value at a time.
+
+---
+
+## Enumeration (`enum`)
+
+An enumeration creates a set of named integer constants.
+
+### Example
+
+```c
+enum Day {
+    MON, TUE, WED, THU, FRI, SAT, SUN
+};
+```
+
+### Key Points
+
+1. Improves code readability.
+2. Constants start from `0` by default.
+
+---
+
+# Quick Summary
+
+| Category | Types |
+|-----------|---------|
+| **Primitive** | `int`, `char`, `float`, `double`, `void` |
+| **Derived** | Arrays, Pointers, Functions |
+| **User-Defined** | `struct`, `union`, `enum` |
+
+---
+
+# Easy Way to Remember
+
+- **Primitive** → Basic building blocks.
+- **Derived** → Made from primitive data types.
+- **User-Defined** → Created by the programmer.
+
+---
+
+# Size of Data Types in C
+
+The size of a data type tells us how much memory it uses.
+
+### Key Points
+
+1. Different computers may store data types using different amounts of memory.
+2. The `sizeof()` operator is used to find the size of a data type or variable.
+3. Size is measured in bytes.
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main() {
+
+    printf("Size of int: %zu\n", sizeof(int));
+    printf("Size of char: %zu\n", sizeof(char));
+    printf("Size of float: %zu\n", sizeof(float));
+    printf("Size of double: %zu\n", sizeof(double));
+
+    return 0;
+}
+```
+
+### Typical Output
+
+```text
+Size of int: 4
+Size of char: 1
+Size of float: 4
+Size of double: 8
+```
+
+### Explanation
+
+1. `sizeof()` returns the memory occupied by a data type or variable.
+2. The result is measured in bytes.
+3. `char` always occupies 1 byte.
+4. The sizes of `int`, `float`, and `double` may vary depending on the system and architecture.
+
+### Common Sizes
+
+| Data Type | Typical Size |
+|------------|-------------|
+| `char` | 1 byte |
+| `int` | 4 bytes |
+| `float` | 4 bytes |
+| `double` | 8 bytes |
+
+### Key Takeaway
+
+Use `sizeof()` whenever you want to know how much memory a data type or variable occupies on your system.
