@@ -473,20 +473,20 @@ int x = 10;
 int *ptr = &x;
 
 printf("%d", *ptr);
-```*
+```
 ### Key Points
 
-1. `&` gets the m*mory address of a variable.
-2. `*`*accesses the value stored at that *ddress.
-3. Used extensively in mem*ry management and advanced C progr*mming.
+1. `&` gets the memory address of a variable.
+2. `*`*accesses the value stored at that address.
+3. Used extensively in memory management and advanced C programming.
 
 ---
 
 ## Functions
 
-Functio*s perform specific tasks.
+Functions perform specific tasks.
 
-### Exa*ple
+### Example
 
 ```c
 int add(int a, int b) {
@@ -494,14 +494,14 @@ int add(int a, int b) {
 }
 ```
 
-### Output*
+### Output
 ```text
 30
 ```
 
 When called as:
 
-*``c
+```c
 add(10, 20);
 ```
 
