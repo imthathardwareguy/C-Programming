@@ -648,3 +648,639 @@ Size of double: 8
 ### Key Takeaway
 
 Use `sizeof()` whenever you want to know how much memory a data type or variable occupies on your system.
+
+# Operators in C
+
+Operators are special symbols used to perform operations on variables, constants, and expressions.
+
+They form the foundation of programming by enabling arithmetic calculations, comparisons, logical decisions, memory access, and bit-level manipulations.
+
+## Key Points
+
+1. Operators help us perform calculations and make decisions in programs.
+2. C provides different types of operators such as:
+   - Arithmetic Operators
+   - Relational Operators
+   - Logical Operators
+   - Assignment Operators
+   - Bitwise Operators
+   - Special Operators
+
+---
+
+## Types of Operators Based on Operands
+
+Operators can be classified based on the number of operands they work with.
+
+| Type | Meaning | Example |
+| :--- | :--- | :--- |
+| Unary | Works on one operand | `++a`, `--a` |
+| Binary | Works on two operands | `a + b` |
+| Ternary | Works on three operands | `condition ? x : y` |
+
+---
+
+# Arithmetic Operators
+
+Arithmetic operators are used to perform mathematical calculations on numbers.
+
+They perform basic operations such as addition, subtraction, multiplication, division, and modulus.
+
+They work with both integers and decimal numbers and can be binary or unary.
+
+### Example
+
+```c
+int sum = 10 + 20;
+printf("%d", sum);
+```
+
+### Output
+
+```text
+30
+```
+
+---
+
+## Types of Arithmetic Operators
+
+Arithmetic operators are divided into:
+
+1. Binary Arithmetic Operators
+2. Unary Arithmetic Operators
+
+---
+
+### Binary Arithmetic Operators
+
+Binary operators work on two operands.
+
+| Operator | Meaning | Example |
+| :--- | :--- | :--- |
+| `+` | Addition | `a + b` |
+| `-` | Subtraction | `a - b` |
+| `*` | Multiplication | `a * b` |
+| `/` | Division | `a / b` |
+| `%` | Modulus (Remainder) | `a % b` |
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 10;
+    int b = 4;
+
+    printf("%d\n", a + b);
+    printf("%d\n", a - b);
+    printf("%d\n", a * b);
+    printf("%d\n", a / b);
+    printf("%d\n", a % b);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+14
+6
+40
+2
+2
+```
+
+---
+
+### Unary Arithmetic Operators
+
+Unary operators work on one operand.
+
+| Operator | Meaning |
+| :--- | :--- |
+| `++` | Increment by 1 |
+| `--` | Decrement by 1 |
+| `+` | Unary Plus |
+| `-` | Unary Minus |
+
+### Example
+
+```c
+int a = 10;
+
+a++;
+printf("%d\n", a);
+
+a--;
+printf("%d\n", a);
+
+printf("%d\n", +a);
+printf("%d\n", -a);
+```
+
+### Output
+
+```text
+11
+10
+10
+-10
+```
+
+### Key Points
+
+- `a++` increases `a` by 1.
+- `a--` decreases `a` by 1.
+- `+a` returns the value unchanged.
+- `-a` returns the negative value.
+
+---
+
+### Prefix vs Postfix
+
+#### Postfix
+
+```c
+int a = 10;
+int x = a++;
+```
+
+### Result
+
+```text
+a = 11
+x = 10
+```
+
+**Use the value first, then increase it.**
+
+#### Prefix
+
+```c
+int a = 10;
+int x = ++a;
+```
+
+### Result
+
+```text
+a = 11
+x = 11
+```
+
+**Increase the value first, then use it.**
+
+### Easy Trick
+
+1. `a++` → Use, then Change
+2. `++a` → Change, then Use
+
+---
+
+### Multiple Operators in One Expression
+
+An expression can contain multiple operators.
+
+C follows **operator precedence** to determine which operation is performed first.
+
+### Example
+
+```c
+int result;
+
+result = 10 * 20 + 15 / 5;
+
+printf("%d", result);
+```
+
+### Output
+
+```text
+203
+```
+
+### Explanation
+
+C evaluates:
+
+```c
+(10 * 20) + (15 / 5)
+```
+
+Step by step:
+
+```text
+10 * 20 = 200
+15 / 5  = 3
+200 + 3 = 203
+```
+
+Multiplication (`*`) and Division (`/`) are performed before Addition (`+`) and Subtraction (`-`).
+
+---
+
+# Relational Operators in C
+
+Relational operators are used to compare two values or expressions and determine the relationship between them.
+
+They are commonly used in decision-making statements such as `if`, `if-else`, `for`, and `while`.
+
+The result is always:
+
+- `1` → True
+- `0` → False
+
+---
+
+## Types of Relational Operators
+
+There are six relational operators in C.
+
+| Operator | Meaning | Example |
+| :--- | :--- | :--- |
+| `==` | Equal To | `a == b` |
+| `!=` | Not Equal To | `a != b` |
+| `>` | Greater Than | `a > b` |
+| `<` | Less Than | `a < b` |
+| `>=` | Greater Than or Equal To | `a >= b` |
+| `<=` | Less Than or Equal To | `a <= b` |
+
+---
+
+### 1. Equal To (`==`)
+
+Checks whether two values are equal.
+
+#### Example
+
+```c
+5 == 5
+```
+
+#### Result
+
+```text
+True (1)
+```
+
+Returns `1` if both values are equal; otherwise returns `0`.
+
+---
+
+### 2. Not Equal To (`!=`)
+
+Checks whether two values are different.
+
+#### Example
+
+```c
+5 != 5
+```
+
+#### Result
+
+```text
+False (0)
+```
+
+Returns `1` if the values are different; otherwise returns `0`.
+
+---
+
+### 3. Greater Than (`>`)
+
+Checks if the left value is greater than the right value.
+
+#### Example
+
+```c
+6 > 5
+```
+
+#### Result
+
+```text
+True (1)
+```
+
+---
+
+### 4. Less Than (`<`)
+
+Checks if the left value is less than the right value.
+
+#### Example
+
+```c
+6 < 5
+```
+
+#### Result
+
+```text
+False (0)
+```
+
+---
+
+### 5. Greater Than or Equal To (`>=`)
+
+Checks if the first value is greater than or equal to the second value.
+
+#### Example
+
+```c
+5 >= 5
+```
+
+#### Result
+
+```text
+True (1)
+```
+
+---
+
+### 6. Less Than or Equal To (`<=`)
+
+Checks if the first value is less than or equal to the second value.
+
+#### Example
+
+```c
+5 <= 5
+```
+
+#### Result
+
+```text
+True (1)
+```
+
+---
+
+## Example Program
+
+```c
+#include <stdio.h>
+
+int main() {
+
+    int a = 10;
+    int b = 4;
+
+    printf("%d\n", a > b);
+    printf("%d\n", a < b);
+    printf("%d\n", a >= b);
+    printf("%d\n", a <= b);
+    printf("%d\n", a == b);
+    printf("%d\n", a != b);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+1
+0
+1
+0
+0
+1
+```
+
+### Explanation
+
+For:
+
+```text
+a = 10
+b = 4
+```
+
+```text
+10 > 4  → True (1)
+10 < 4  → False (0)
+10 >= 4 → True (1)
+10 <= 4 → False (0)
+10 == 4 → False (0)
+10 != 4 → True (1)
+```
+
+---
+
+## Using Relational Operators in if Statements
+
+```c
+int age = 18;
+
+if (age >= 18)
+{
+    printf("Adult");
+}
+```
+
+### Output
+
+```text
+Adult
+```
+
+The condition is true because `18 >= 18`.
+
+---
+
+## Advantages of Relational Operators
+
+- Used to compare values.
+- Help programs make decisions.
+- Used in `if` and `if-else` statements.
+- Used in loops (`for`, `while`, and `do-while`).
+- Return simple results (`1` or `0`).
+- Make code easier to read and understand.
+
+---
+
+# Logical Operators in C
+
+Logical operators are used to combine conditions or reverse conditions.
+
+They return:
+
+- `1` → True
+- `0` → False
+
+## Key Points
+
+1. Used with conditions.
+2. Commonly used in `if`, `if-else`, and `while` statements.
+3. C provides three logical operators:
+   - Logical AND (`&&`)
+   - Logical OR (`||`)
+   - Logical NOT (`!`)
+
+---
+
+## Logical AND (`&&`)
+
+The AND operator returns true only when **both conditions are true**.
+
+### Syntax
+
+```c
+condition1 && condition2
+```
+
+### Example
+
+```c
+int age = 20;
+int hasID = 1;
+
+if (age >= 18 && hasID)
+{
+    printf("Eligible to enter");
+}
+```
+
+### Output
+
+```text
+Eligible to enter
+```
+
+Both conditions are true, so the result is true.
+
+---
+
+## Logical OR (`||`)
+
+The OR operator returns true if **at least one condition is true**.
+
+### Syntax
+
+```c
+condition1 || condition2
+```
+
+### Example
+
+```c
+int marks = 45;
+int sportsQuota = 1;
+
+if (marks >= 60 || sportsQuota)
+{
+    printf("Eligible for admission");
+}
+```
+
+### Output
+
+```text
+Eligible for admission
+```
+
+One condition is true, so the result is true.
+
+---
+
+## Logical NOT (`!`)
+
+The NOT operator reverses a condition.
+
+### Syntax
+
+```c
+!(condition)
+```
+
+### Example
+
+```c
+int isLoggedIn = 0;
+
+if (!isLoggedIn)
+{
+    printf("Please log in");
+}
+```
+
+### Output
+
+```text
+Please log in
+```
+
+### Explanation
+
+```text
+isLoggedIn = 0 (False)
+!False = True
+```
+
+---
+
+## Truth Table
+
+| A | B | A && B | A \|\| B | !A |
+| :--- | :--- | :--- | :--- | :--- |
+| 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 |
+
+---
+
+## Short-Circuit Evaluation
+
+C sometimes skips unnecessary checks.
+
+### With AND (`&&`)
+
+If the first condition is false, C stops checking.
+
+#### Example
+
+```c
+if (0 && 10 > 5)
+{
+    printf("True");
+}
+```
+
+The second condition is never checked because the first condition is already false.
+
+---
+
+### With OR (`||`)
+
+If the first condition is true, C stops checking.
+
+#### Example
+
+```c
+if (1 || 10 > 5)
+{
+    printf("True");
+}
+```
+
+The second condition is never checked because the first condition is already true.
+
+---
+
+## Logical vs Bitwise Operators
+
+| Logical Operators | Bitwise Operators |
+| :--- | :--- |
+| Work with conditions | Work with bits |
+| Return `0` or `1` | Return an integer value |
+| `&&`, `||`, `!` | `&`, `|`, `^`, `~`, `<<`, `>>` |
+| Use short-circuit evaluation | Evaluate both operands |
+
