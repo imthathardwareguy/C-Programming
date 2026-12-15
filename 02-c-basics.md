@@ -1281,6 +1281,6 @@ The second condition is never checked because the first condition is already tru
 | :--- | :--- |
 | Work with conditions | Work with bits |
 | Return `0` or `1` | Return an integer value |
-| `&&`, `||`, `!` | `^`, `~`, `<<`, `>>` |
+| `!` | `^`, `~`, `<<`, `>>` |
 | Use short-circuit evaluation | Evaluate both operands |
 
