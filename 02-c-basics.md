@@ -1281,5 +1281,513 @@ The second condition is never checked because the first condition is already tru
 | :--- | :--- |
 | Work with conditions | Work with bits |
 | Return `0` or `1` | Return an integer value |
+<<<<<<< HEAD
+=======
+| `&&`, `|| `!` | `&`, `|`, `^`, `~`, `<<`, `>>` |
+>>>>>>> 28435c1 (Added bitwise and assignment operators along with brief intro of other useful ones)
 | Use short-circuit evaluation | Evaluate both operands |
+
+# Bitwise Operators in C
+
+Bitwise operators work directly on the binary representation of integer values, performing operations bit by bit instead of on whole numbers.
+
+These operators are commonly used in low-level programming, optimization, and embedded systems.
+
+## Key Points
+
+- Work with integer data types such as `int`, `char`, `short`, and `long`.
+- Help manipulate individual bits of a number.
+- Used for fast operations like shifting, setting, clearing, and checking bits.
+- Operate on the binary representation of numbers rather than the numbers themselves.
+
+### Example
+
+```c
+int a = 5; // Binary: 0101
+int b = 3; // Binary: 0011
+
+int result = a & b;
+```
+
+Here, the Bitwise AND operator (`&`) performs a bit-by-bit AND operation.
+
+---
+
+## Types of Bitwise Operators in C
+
+There are six bitwise operators in C.
+
+| Operator | Name |
+| :--- | :--- |
+| `&` | Bitwise AND |
+| `|` | Bitwise OR |
+| `^` | Bitwise XOR |
+| `~` | Bitwise NOT |
+| `<<` | Left Shift |
+| `>>` | Right Shift |
+
+---
+
+### 1. Bitwise AND (`&`)
+
+The Bitwise AND operator compares corresponding bits of two numbers. A bit in the result is set to `1` only when both bits are `1`; otherwise, it is set to `0`.
+
+#### Easy Rule
+
+```text
+1 & 1 = 1
+1 & 0 = 0
+0 & 1 = 0
+0 & 0 = 0
+```
+
+---
+
+### 2. Bitwise OR (`|`)
+
+The Bitwise OR operator compares corresponding bits of two numbers. A bit in the result is set to `1` if at least one of the corresponding bits is `1`; otherwise, it is set to `0`.
+
+#### Easy Rule
+
+```text
+1 | 1 = 1
+1 | 0 = 1
+0 | 1 = 1
+0 | 0 = 0
+```
+
+---
+
+### 3. Bitwise XOR (`^`)
+
+The Bitwise XOR (Exclusive OR) operator compares corresponding bits of two numbers. A bit in the result is set to `1` when the corresponding bits are different; otherwise, it is set to `0`.
+
+#### Easy Rule
+
+```text
+1 ^ 1 = 0
+1 ^ 0 = 1
+0 ^ 1 = 1
+0 ^ 0 = 0
+```
+
+#### Easy Memory Trick
+
+```text
+Same = 0
+Different = 1
+```
+
+---
+
+### 4. Bitwise NOT (`~`)
+
+The Bitwise NOT operator works on a single operand and reverses every bit. It changes all `1`s to `0`s and all `0`s to `1`s.
+
+#### Easy Rule
+
+```text
+~1 = 0
+~0 = 1
+```
+
+---
+
+### 5. Left Shift (`<<`)
+
+The Left Shift operator moves all bits of a number to the left by a specified number of positions. Empty positions on the right are filled with `0`s.
+
+#### Easy Rule
+
+```text
+a << n = a × 2ⁿ
+```
+
+#### Example
+
+```c
+5 << 2 = 20;
+```
+
+---
+
+### 6. Right Shift (`>>`)
+
+The Right Shift operator moves all bits of a number to the right by a specified number of positions. For positive numbers, empty positions on the left are usually filled with `0`s.
+
+#### Easy Rule
+
+```text
+a >> n = a ÷ 2ⁿ
+```
+
+#### Example
+
+```c
+16 >> 2 = 4;
+```
+
+---
+
+# Assignment Operators in C
+
+Assignment operators are used to assign values to variables.
+
+The left operand is the variable, and the right operand is the value being assigned.
+
+The value on the right should be compatible with the variable's data type.
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main() {
+
+    int a = 10;
+
+    printf("%d", a);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+10
+```
+
+### Explanation
+
+The assignment operator (`=`) assigns the value `10` to the variable `a`.
+
+---
+
+# Compound Assignment Operators
+
+Compound assignment operators combine an operation and an assignment in a single statement.
+
+Instead of writing:
+
+```c
+a = a + 5;
+```
+
+we can write:
+
+```c
+a += 5;
+```
+
+This makes code shorter and easier to read.
+
+---
+
+## Compound Assignment Operators Table
+
+| Operator | Meaning | Equivalent To |
+| :--- | :--- | :--- |
+| `+=` | Add and Assign | `a = a + b` |
+| `-=` | Subtract and Assign | `a = a - b` |
+| `*=` | Multiply and Assign | `a = a * b` |
+| `/=` | Divide and Assign | `a = a / b` |
+| `%=` | Modulus and Assign | `a = a % b` |
+| `&=` | Bitwise AND and Assign | `a = a & b` |
+| `|=` | Bitwise OR and Assign | `a = a \| b` |
+| `^=` | Bitwise XOR and Assign | `a = a ^ b` |
+| `<<=` | Left Shift and Assign | `a = a << b` |
+| `>>=` | Right Shift and Assign | `a = a >> b` |
+
+---
+
+### 1. Addition Assignment (`+=`)
+
+Adds a value and stores the result.
+
+```c
+a += 3;
+```
+
+Equivalent to:
+
+```c
+a = a + 3;
+```
+
+---
+
+### 2. Subtraction Assignment (`-=`)
+
+Subtracts a value and stores the result.
+
+```c
+a -= 2;
+```
+
+Equivalent to:
+
+```c
+a = a - 2;
+```
+
+---
+
+### 3. Multiplication Assignment (`*=`)
+
+Multiplies a value and stores the result.
+
+```c
+a *= 5;
+```
+
+Equivalent to:
+
+```c
+a = a * 5;
+```
+
+---
+
+### 4. Division Assignment (`/=`)
+
+Divides a value and stores the result.
+
+```c
+a /= 2;
+```
+
+Equivalent to:
+
+```c
+a = a / 2;
+```
+
+---
+
+### 5. Modulus Assignment (`%=`)
+
+Finds the remainder and stores the result.
+
+```c
+a %= 5;
+```
+
+Equivalent to:
+
+```c
+a = a % 5;
+```
+
+---
+
+### 6. Bitwise AND Assignment (`&=`)
+
+Performs a bitwise AND operation and stores the result.
+
+```c
+a &= b;
+```
+
+Equivalent to:
+
+```c
+a = a & b;
+```
+
+---
+
+### 7. Bitwise OR Assignment (`|=`)
+
+Performs a bitwise OR operation and stores the result.
+
+```c
+a |= b;
+```
+
+Equivalent to:
+
+```c
+a = a | b;
+```
+
+---
+
+### 8. Bitwise XOR Assignment (`^=`)
+
+Performs a bitwise XOR operation and stores the result.
+
+```c
+a ^= b;
+```
+
+Equivalent to:
+
+```c
+a = a ^ b;
+```
+
+---
+
+### 9. Left Shift Assignment (`<<=`)
+
+Shifts bits to the left and stores the result.
+
+```c
+a <<= 2;
+```
+
+Equivalent to:
+
+```c
+a = a << 2;
+```
+
+---
+
+### 10. Right Shift Assignment (`>>=`)
+
+Shifts bits to the right and stores the result.
+
+```c
+a >>= 2;
+```
+
+Equivalent to:
+
+```c
+a = a >> 2;
+```
+
+---
+
+# Other Operators in C
+
+Apart from the operators discussed above, C provides several special-purpose operators.
+
+---
+
+## 1. sizeof Operator
+
+The `sizeof` operator is used to determine the size of a variable or data type in bytes.
+
+### Syntax
+
+```c
+sizeof(operand)
+```
+
+### Example
+
+```c
+sizeof(int)
+```
+
+---
+
+## 2. Comma Operator (`,`)
+
+The comma operator evaluates the first expression, discards its result, and then evaluates the second expression.
+
+### Syntax
+
+```c
+operand1, operand2
+```
+
+---
+
+## 3. Conditional Operator (`?:`)
+
+The conditional operator is the only ternary operator in C. It is often used as a shorter alternative to `if-else`.
+
+### Syntax
+
+```c
+condition ? expression1 : expression2;
+```
+
+### Meaning
+
+- If the condition is true, `expression1` is executed.
+- If the condition is false, `expression2` is executed.
+
+---
+
+## 4. Dot (`.`) and Arrow (`->`) Operators
+
+These operators are used to access members of structures and unions.
+
+### Dot Operator (`.`)
+
+Used with an actual structure variable.
+
+```c
+student.age
+```
+
+### Arrow Operator (`->`)
+
+Used with a pointer to a structure.
+
+```c
+studentPtr->age
+```
+
+### Syntax
+
+```c
+structure_variable.member;
+
+structure_pointer->member;
+```
+
+---
+
+## 5. Cast Operator
+
+A cast operator converts one data type into another.
+
+### Syntax
+
+```c
+(new_type) operand;
+```
+
+### Example
+
+```c
+(int)2.5
+```
+
+Result:
+
+```text
+2
+```
+
+---
+
+## 6. Address-of (`&`) and Dereference (`*`) Operators
+
+These operators are commonly used with pointers.
+
+### Address-of Operator (`&`)
+
+Returns the memory address of a variable.
+
+```c
+&x
+```
+
+### Dereference Operator (`*`)
+
+Accesses the value stored at a memory address.
+
+```c
+*ptr
+```
+
+
+
 
