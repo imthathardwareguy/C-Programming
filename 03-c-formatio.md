@@ -820,3 +820,695 @@ Formatted output allows programmers to control how values are displayed.
 - **Escape sequences** represent special characters and control text formatting.
 
 Understanding these concepts helps programmers produce clear, readable, and properly formatted output in C.
+<<<<<<< HEAD
+=======
+
+
+
+# The scanf() Function in C
+
+## 1. What is scanf()?
+
+The `scanf()` function is used to read formatted input from the standard input stream (`stdin`), which is usually the keyboard.
+
+It is declared in the `<stdio.h>` header file.
+
+Like `printf()`, `scanf()` uses a **format string** containing ordinary characters and conversion specifications.
+
+However, instead of displaying values, `scanf()` reads input, converts it into the required data types, and stores the values in variables.
+
+### Syntax
+
+```c
+scanf("format string", &variable1, &variable2, ...);
+```
+
+### Key Points
+
+1. `scanf()` is declared in `<stdio.h>`.
+2. It reads formatted input from the standard input stream.
+3. It uses conversion specifications such as `%d`, `%f`, and `%c`.
+4. It converts input characters into appropriate values.
+5. It usually requires the address-of operator (`&`) to store values in variables.
+
+---
+
+## 2. Example of scanf()
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int i, j;
+    float x, y;
+
+    scanf("%d%d%f%f", &i, &j, &x, &y);
+
+    printf("i = %d, j = %d\n", i, j);
+    printf("x = %f, y = %f\n", x, y);
+
+    return 0;
+}
+```
+
+### Input
+
+Suppose the user enters:
+
+```text
+1 -20 .3 -4.0e3
+```
+
+### Output
+
+```text
+i = 1, j = -20
+x = 0.300000, y = -4000.000000
+```
+
+### Explanation
+
+1. `%d` reads the integer `1` and stores it in `i`.
+2. The second `%d` reads `-20` and stores it in `j`.
+3. `%f` reads `.3` and stores approximately `0.3` in `x`.
+4. The second `%f` reads `-4.0e3` and stores approximately `-4000.0` in `y`.
+
+**Note:** Scientific notation uses powers of 10.
+
+For example:
+
+```text
+4.0e3 = 4.0 × 10³ = 4000
+
+-4.0e3 = -4000
+```
+
+---
+
+# 3. Common Mistakes When Using scanf()
+
+There are several common mistakes programmers should avoid when using `scanf()`.
+
+## 1. Incorrect Conversion Specifications
+
+The conversion specifications must match the expected types of the variables.
+
+### Example
+
+```c
+int age;
+float height;
+
+scanf("%d%f", &age, &height);
+```
+
+Here:
+
+- `%d` reads an integer.
+- `%f` reads a floating-point number.
+
+Using an incorrect conversion specification can cause undefined behavior.
+
+---
+
+## 2. Forgetting the Address-of Operator (&)
+
+For ordinary variables, `scanf()` usually requires the address-of operator (`&`).
+
+### Incorrect
+
+```c
+int age;
+
+scanf("%d", age);
+```
+
+### Correct
+
+```c
+int age;
+
+scanf("%d", &age);
+```
+
+### Explanation
+
+- `age` represents the value stored in the variable.
+- `&age` represents the memory address of the variable.
+
+`scanf()` needs the address so it knows where to store the input value.
+
+**Note:** Character arrays used with `%s` normally do not require `&` because the array name provides the address of its first element.
+
+---
+
+## 3. Input and Security Problems
+
+Incorrect use of `scanf()` can cause problems such as:
+
+- Buffer overflows when reading strings without a width limit.
+- Incorrect values caused by invalid input.
+- Problems when numeric input is outside the supported range.
+- Unexpected behavior when conversion specifications do not match variable types.
+
+### Important Practice
+
+Always check whether `scanf()` successfully reads the expected number of values.
+
+Example:
+
+```c
+int age;
+
+if (scanf("%d", &age) == 1) {
+    printf("Age: %d\n", age);
+} else {
+    printf("Invalid input\n");
+}
+```
+
+### Explanation
+
+- `scanf()` returns the number of successfully assigned input values.
+- `1` means one value was successfully assigned.
+- If the conversion fails, an error message is displayed.
+
+---
+
+# 4. How scanf() Works
+
+The `scanf()` function reads input and tries to match it with the conversion specifications in its format string.
+
+It processes the format string from left to right.
+
+### Steps
+
+1. `scanf()` starts processing the format string from the beginning.
+2. When it encounters a conversion specification, it tries to read matching input.
+3. For most conversions, it skips leading whitespace characters if necessary.
+4. It reads and converts the matching input into the required data type.
+5. If successful, it stores the converted value in the corresponding variable.
+6. It continues processing the remaining format string.
+7. If matching or conversion fails, `scanf()` stops processing.
+
+### Important Note
+
+For most numeric conversions, `scanf()` automatically skips leading whitespace characters such as:
+
+- Spaces
+- Tabs (`\t`)
+- Newlines (`\n`)
+
+However, conversions such as `%c` and `%[` do not automatically skip leading whitespace.
+
+---
+
+## Example: Reading Input Across Multiple Lines
+
+Consider:
+
+```c
+scanf("%d%d%f%f", &i, &j, &x, &y);
+```
+
+Suppose the user enters:
+
+```text
+  1
+-20 .3
+    -4.0e3
+```
+
+Even though the values are separated by spaces, tabs, and newlines, `scanf()` can read them successfully.
+
+### Values Stored
+
+```text
+i = 1
+j = -20
+x = 0.3
+y = -4000.0
+```
+
+### Explanation
+
+`scanf()` treats the input as a continuous stream of characters rather than requiring every value to appear on the same line.
+
+For the numeric conversions used here, it skips leading whitespace and reads the next matching number.
+
+**Important:** After reading the last number, a following newline may remain unread in the input stream.
+
+---
+
+# 5. Rules Followed by scanf() When Reading Numbers
+
+`scanf()` follows different rules depending on the conversion specification.
+
+## Reading Integers
+
+When using `%d`, `scanf()` reads a decimal integer.
+
+It looks for:
+
+1. An optional positive (`+`) or negative (`-`) sign.
+2. A sequence of decimal digits.
+
+### Example
+
+```text
+-123abc
+```
+
+With `%d`, `scanf()` reads:
+
+```text
+-123
+```
+
+The character `a` and the following characters remain unread.
+
+---
+
+## Reading Floating-Point Numbers
+
+When using `%f`, `scanf()` can read numbers containing:
+
+1. An optional positive (`+`) or negative (`-`) sign.
+2. Digits with an optional decimal point.
+3. An optional exponent using `e` or `E`.
+
+### Examples
+
+```text
+12.5
+-3.14
+.75
+4.0e3
+-2.5e-2
+```
+
+### Explanation
+
+```text
+4.0e3 = 4000
+
+-2.5e-2 = -0.025
+```
+
+**Note:** These are common floating-point input forms. C also supports additional floating-point representations.
+
+---
+
+# 6. Ordinary Characters in scanf() Format Strings
+
+A `scanf()` format string can contain both conversion specifications and ordinary characters.
+
+The behavior depends on whether the character is whitespace or non-whitespace.
+
+## 1. Whitespace Characters
+
+Whitespace characters include:
+
+- Spaces
+- Tabs (`\t`)
+- Newlines (`\n`)
+
+When `scanf()` encounters whitespace in its format string, it skips consecutive whitespace characters in the input until it reaches a non-whitespace character.
+
+### Key Points
+
+- One whitespace character in the format string can match any number of whitespace characters in the input, including zero.
+- Different whitespace characters can match one another.
+- The exact amount of whitespace is not important.
+
+### Example
+
+```c
+scanf("%d %d", &a, &b);
+```
+
+Valid input:
+
+```text
+10 20
+```
+
+Also valid:
+
+```text
+10      20
+```
+
+And:
+
+```text
+10
+20
+```
+
+All three inputs can successfully assign:
+
+```text
+a = 10
+b = 20
+```
+
+---
+
+## 2. Non-Whitespace Characters
+
+When `scanf()` encounters an ordinary non-whitespace character in its format string, it expects the next input character to match exactly.
+
+If the characters match:
+
+- The input character is consumed.
+- `scanf()` continues processing.
+
+If the characters do not match:
+
+- The mismatched character remains unread.
+- `scanf()` stops processing the format string.
+
+---
+
+## Example: Matching Ordinary Characters
+
+Consider:
+
+```c
+int a, b;
+
+scanf("%d/%d", &a, &b);
+```
+
+### Valid Input
+
+```text
+5/96
+```
+
+### Values Stored
+
+```text
+a = 5
+b = 96
+```
+
+### Explanation
+
+1. `%d` reads `5`.
+2. `/` matches the slash in the input.
+3. The second `%d` reads `96`.
+
+---
+
+## What Happens When Spaces Are Added?
+
+Consider the same format string:
+
+```c
+scanf("%d/%d", &a, &b);
+```
+
+But the user enters:
+
+```text
+5 / 96
+```
+
+### What Happens?
+
+1. `%d` successfully reads `5`.
+2. `scanf()` expects `/` immediately after the number.
+3. Instead, it encounters a space.
+4. The match fails, and `scanf()` stops.
+5. The first value has been assigned, but the second value has not.
+
+The remaining input begins with:
+
+```text
+ / 96
+```
+
+---
+
+## Solution: Add Spaces to the Format String
+
+To accept optional whitespace around the slash, use:
+
+```c
+scanf("%d / %d", &a, &b);
+```
+
+Now the following inputs are valid:
+
+```text
+5/96
+```
+
+```text
+5 /96
+```
+
+```text
+5/ 96
+```
+
+```text
+5 / 96
+```
+
+### Explanation
+
+The spaces in the format string allow `scanf()` to skip whitespace around the `/` character.
+
+---
+
+# 7. printf() vs scanf()
+
+Both `printf()` and `scanf()` are standard C functions declared in `<stdio.h>`.
+
+However, they perform different tasks.
+
+- `printf()` is used for formatted output.
+- `scanf()` is used for formatted input.
+
+## Comparison Table
+
+| Feature | `printf()` | `scanf()` |
+| :--- | :--- | :--- |
+| Purpose | Displays formatted output. | Reads formatted input. |
+| Header File | `<stdio.h>` | `<stdio.h>` |
+| Standard Stream | `stdout` | `stdin` |
+| Data Flow | Program to output. | Input to program. |
+| Format String | Controls how values are displayed. | Controls how input is interpreted. |
+| Arguments | Usually receives values or expressions. | Usually receives addresses of variables. |
+| `%d` | Prints an integer. | Reads an integer. |
+| `%f` | Prints a floating-point value. | Reads a `float`. |
+| `%lf` | Prints a `double`, equivalent to `%f` in `printf()`. | Reads a `double`. |
+| Return Value | Number of characters printed, or a negative value on error. | Number of successful assignments, or `EOF` if input fails before the first conversion or matching failure. |
+
+---
+
+## Example: printf()
+
+```c
+int age = 20;
+
+printf("%d", age);
+```
+
+### Output
+
+```text
+20
+```
+
+Here, `printf()` displays the value stored in `age`.
+
+---
+
+## Example: scanf()
+
+```c
+int age;
+
+scanf("%d", &age);
+```
+
+If the user enters:
+
+```text
+20
+```
+
+The value `20` is stored in `age`.
+
+---
+
+## Important Difference: float and double
+
+One of the most important differences between `printf()` and `scanf()` is how they handle floating-point types.
+
+| Data Type | `printf()` | `scanf()` |
+| :--- | :--- | :--- |
+| `int` | `%d` | `%d` |
+| `float` | `%f` | `%f` |
+| `double` | `%f` | `%lf` |
+| `long double` | `%Lf` | `%Lf` |
+
+### Explanation
+
+When using `printf()`:
+
+- `float` values are automatically promoted to `double`.
+- Therefore, `%f` works for both `float` and `double`.
+
+When using `scanf()`:
+
+- `%f` expects the address of a `float`.
+- `%lf` expects the address of a `double`.
+
+### Example
+
+```c
+float x;
+double y;
+
+scanf("%f", &x);
+scanf("%lf", &y);
+
+printf("%f\n", x);
+printf("%f\n", y);
+```
+
+Using the wrong conversion specification with `scanf()` can cause undefined behavior.
+
+---
+
+# 8. Important scanf() Practices
+
+## 1. Always Check the Return Value
+
+```c
+int num;
+
+if (scanf("%d", &num) == 1) {
+    printf("You entered: %d\n", num);
+} else {
+    printf("Invalid input\n");
+}
+```
+
+This prevents the program from using a value that was not successfully read.
+
+---
+
+## 2. Limit String Input Width
+
+Reading a string without a width limit can overflow the destination array.
+
+### Unsafe Example
+
+```c
+char name[20];
+
+scanf("%s", name);
+```
+
+### Safer Example
+
+```c
+char name[20];
+
+scanf("%19s", name);
+```
+
+### Explanation
+
+- The array can store 20 characters.
+- `%19s` reads at most 19 characters.
+- One additional character is reserved for the null terminator (`\0`).
+
+**Note:** `%s` stops reading at whitespace, so it cannot read a full name containing spaces.
+
+---
+
+## 3. Use fgets() When Reading Complete Lines
+
+For input containing spaces, `fgets()` is often a better choice.
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char name[50];
+
+    printf("Enter your name: ");
+
+    if (fgets(name, sizeof(name), stdin) != NULL) {
+        printf("Hello, %s", name);
+    }
+
+    return 0;
+}
+```
+
+### Explanation
+
+- `fgets()` reads a line of text, including spaces.
+- It limits the number of characters stored.
+- It automatically adds the null terminator when reading succeeds.
+- It may also store the newline character if there is enough space.
+
+This makes it useful when reading names, sentences, and other text input.
+
+---
+
+# 9. Quick Summary
+
+| Concept | Meaning |
+| :--- | :--- |
+| `scanf()` | Reads formatted input. |
+| Format String | Specifies how input should be interpreted. |
+| Conversion Specification | Determines the expected input type. |
+| `&` | Provides the address where input should be stored. |
+| `%d` | Reads a decimal integer. |
+| `%f` | Reads a `float`. |
+| `%lf` | Reads a `double`. |
+| Whitespace | Usually skipped before numeric conversions. |
+| Ordinary Characters | Must match the corresponding input characters. |
+| Return Value | Indicates how many values were successfully assigned. |
+| Field Width | Limits how many input characters are consumed by a conversion. |
+| `fgets()` | Reads a line of text with a size limit. |
+
+---
+
+# Key Takeaways
+
+1. **`printf()` displays output, while `scanf()` reads input.**
+2. `scanf()` uses conversion specifications to interpret input.
+3. The address-of operator (`&`) is usually required when reading into ordinary variables.
+4. Most numeric conversions skip leading whitespace automatically.
+5. Ordinary non-whitespace characters in the format string must match the input.
+6. Always use conversion specifications that match the destination types.
+7. Check the return value of `scanf()` before using the input.
+8. Limit string input widths to prevent buffer overflows.
+9. Use `fgets()` when reading complete lines of text.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> 6846ccb (Add scanf() and fgets() in the formatio.md file)
